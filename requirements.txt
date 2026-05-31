@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-docx
+google-generativeai
+jinja2
+python-multipart
+python-dotenv
+pytest
+pytest-asyncio
+pytest-cov
+httpx
+playwright
+pytest-playwright

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeoDocAI - Tối Ưu Hóa SEO Cho Văn Bản</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="glass-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h1>SeoDocAI</h1>
+            </div>
+            <p>Trợ lý AI tự động phân tích và tối ưu hóa file DOCX chuẩn SEO Google</p>
+        </header>
+
+        <main>
+            <form id="uploadForm" class="upload-form">
+                <div class="form-group">
+                    <label for="keyword"><i class="fa-solid fa-key"></i> Từ khóa chính (Focus Keyword)</label>
+                    <input type="text" id="keyword" name="keyword" placeholder="Nhập từ khóa SEO (VD: phần mềm AI)" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-file-word"></i> File văn bản (.docx)</label>
+                    <div class="drop-zone" id="dropZone">
+                        <span class="drop-zone__prompt">
+                            <i class="fa-solid fa-cloud-arrow-up"></i><br>
+                            Kéo thả file .docx vào đây hoặc click để chọn file
+                        </span>
+                        <input type="file" name="file" id="fileInput" class="drop-zone__input" accept=".doc, .docx" required>
+                    </div>
+                    <div id="fileInfo" class="file-info hidden">
+                        <i class="fa-solid fa-file-lines"></i> <span id="fileName"></span>
+                        <button type="button" id="removeFileBtn" class="btn-icon"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-primary">
+                    <i class="fa-solid fa-rocket"></i> Tối ưu hóa ngay
+                </button>
+            </form>
+
+            <div id="loadingState" class="state-container hidden">
+                <div class="spinner"></div>
+                <h3>AI Đang Phân Tích & Viết Bài...</h3>
+                <p>Quá trình này có thể mất từ 10 - 30 giây tùy thuộc vào độ dài văn bản.</p>
+            </div>
+
+            <div id="errorState" class="state-container error-box hidden">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3 id="errorTitle">Có lỗi xảy ra</h3>
+                <p id="errorMsg"></p>
+                <button type="button" class="btn-secondary" id="retryBtn">Thử lại</button>
+            </div>
+            
+            <div id="successState" class="state-container success-box hidden">
+                <i class="fa-solid fa-circle-check"></i>
+                <h3>Tối ưu hóa hoàn tất!</h3>
+                <p>File của bạn đã sẵn sàng để tải xuống.</p>
+                <a id="downloadLink" href="#" class="btn-success" download>
+                    <i class="fa-solid fa-download"></i> Tải file .docx
+                </a>
+                <button type="button" class="btn-secondary mt-3" id="newOptimizationBtn">Tối ưu file khác</button>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 SeoDocAI. Phát triển với Gemini Pro.</p>
+        </footer>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
